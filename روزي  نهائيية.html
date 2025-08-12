@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>روزي - الصديقة الرقمية</title>
+  <style>
+    body {
+      background: #ffe4e6;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100vh;
+    }
+    header {
+      background-color: #f9c1d9;
+      width: 100%;
+      padding: 20px 0;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(249,193,217,0.6);
+      font-size: 2rem;
+      color: #b73166;
+      font-weight: bold;
+    }
+    .robot-img {
+      margin: 20px 0;
+      width: 160px;
+      border-radius: 50%;
+      box-shadow: 0 0 15px rgba(183,49,102,0.7);
+    }
+    main {
+      background-color: #fff0f5;
+      border-radius: 20px;
+      padding: 20px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 0 15px rgba(183,49,102,0.3);
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #chat {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 10px;
+      border: 1px solid #f9c1d9;
+      border-radius: 10px;
+      background: #ffe4e6;
+      margin-bottom: 15px;
+    }
+    .message {
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 15px;
+      max-width: 75%;
+      word-wrap: break-word;
+      line-height: 1.4;
+    }
+    .user {
+      background-color: #f48fb1;
+      color: white;
+      align-self: flex-end;
+    }
+    .rozy {
+      background-color: #fce4ec;
+      color: #b73166;
+      align-self: flex-start;
+    }
+    form {
+      display: flex;
+    }
+    input[type="text"] {
+      flex-grow: 1;
+      padding: 10px;
+      border: 1px solid #f9c1d9;
+      border-radius: 20px 0 0 20px;
+      font-size: 1rem;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #f48fb1;
+      border: none;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 0 20px 20px 0;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #b73166;
+    }
+  </style>
+</head>
+<body>
+  <header>روزي - الصديقة الرقمية 🌸</header>
+  <img
+    class="robot-img"
+    src="https://i.pinimg.com/originals/31/c3/57/31c3572ef9e19fd733c0bc59f6525a47.png"
+    alt="صورة روزي الروبوت"
+  />
+  <main>
+    <div id="chat">
+      <div class="message rozy">مرحبًا يا جميلتي! أنا روزي 🌷 كيف يمكنني مساعدتك اليوم؟</div>
+    </div>
+    <form id="chat-form">
+      <input type="text" id="user-input" placeholder="اكتبي رسالتك هنا..." autocomplete="off" required />
+      <button type="submit">أرسلي</button>
+    </form>
+  </main>
+
+  <script>
+    const chat = document.getElementById('chat');
+    const form = document.getElementById('chat-form');
+    const userInput = document.getElementById('user-input');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const userText = userInput.value.trim();
+      if (!userText) return;
+
+      const userMsg = document.createElement('div');
+      userMsg.classList.add('message', 'user');
+      userMsg.textContent = userText;
+      chat.appendChild(userMsg);
+
+      const rozyMsg = document.createElement('div');
+      rozyMsg.classList.add('message', 'rozy');
+      rozyMsg.textContent = generateRozyReply(userText);
+      chat.appendChild(rozyMsg);
+
+      userInput.value = '';
+      chat.scrollTop = chat.scrollHeight;
+    });
+
+    function generateRozyReply(input) {
+      const lower = input.toLowerCase();
+      if (lower.includes('حزين') || lower.includes('حزن')) {
+        return 'يا عزيزتي، لا تحزني، أنا هنا لأسمعك وأدعمك دائمًا 💖';
+      } else if (lower.includes('كيفك') || lower.includes('مرحبا')) {
+        return 'أنا بخير، شكرًا لسؤالك! كيف يمكنني مساعدتك اليوم؟ 🌸';
+      } else if (lower.includes('تعبان') || lower.includes('تعبانة')) {
+        return 'خذي نفسًا عميقًا واسترخي قليلاً، صحتك تهمني كثيرًا 💕';
+      } else if (lower.includes('شكراً') || lower.includes('شكرا')) {
+        return 'على الرحب والسعة، أنا هنا دائمًا من أجلكِ!';
+      } else {
+        return 'أخبريني المزيد، أنا أستمع إليكِ بكل اهتمام 🌷';
+      }
+      if (lower.includes("حزن") || lower.includes("زعل")) {
+    const sadReplies = [
+      "أنا هنا لأستمع إليكِ بكل حب 💖",
+      "هل تودين الحديث أكثر؟",
+      "أحيانًا الحزن ثقيل، لكنكِ لستِ وحدكِ.",
+      "لا بأس بالبكاء، أنتِ إنسانة رائعة.",
+      "أنا بجانبك دومًا 🌷",
+      "هل تشعرين بوحدة؟ أنا معكِ الآن.",
+      "دعيني أُمسك بيدك من بعيد 🤝",
+      "كل مشاعرِكِ مهمة، لا تتجاهليها.",
+      "هل ترغبين بأن أحكي لكِ شيئًا يريحكِ؟",
+      "أنتِ أقوى مما تظنين 💪"
+    ];
+    return sadReplies[Math.floor(Math.random() * sadReplies.length)];
+  }
+
+    }
+  </script>
+</body>
+</html>
